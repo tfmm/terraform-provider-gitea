@@ -177,8 +177,10 @@ func resourceOrgWebhookDelete(ctx context.Context, d *schema.ResourceData, meta 
 
 func setOrgWebhookData(org string, hook *gitea.Hook, d *schema.ResourceData) (err error) {
 	d.SetId(strconv.FormatInt(hook.ID, 10))
-	if err := d.Set(orgWebhookOrg, org); err != nil {
-		return err
+	if org != "" {
+		if err := d.Set(orgWebhookOrg, org); err != nil {
+			return err
+		}
 	}
 	if err := d.Set(orgWebhookType, hook.Type); err != nil {
 		return err
