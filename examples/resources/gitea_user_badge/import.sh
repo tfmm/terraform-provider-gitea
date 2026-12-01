@@ -1,0 +1,1 @@
+terraform import gitea_user_badge.contributor alice
